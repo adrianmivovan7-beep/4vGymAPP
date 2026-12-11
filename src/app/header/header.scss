@@ -1,0 +1,25 @@
+header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--header-height);
+  background: var(--gray-light);
+  color: var(--purple);
+}
+
+app-icon {
+  position: absolute;
+  left: 20px;
+  width: 42px;
+  height: 42px;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 2rem;
+  letter-spacing: 0.1em;
+}

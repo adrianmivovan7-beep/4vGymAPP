@@ -1,1 +1,48 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --purple: #7e57c2;
+  --purple-dark: #512da8;
+  --gray-light: #ececec;
+  --gray-mid: #c4c4c4;
+  --green: #1ea83c;
+  --text: #2f2f2f;
+  --muted: #6f6f6f;
+  --header-height: 64px;
+  --nav-height: 68px;
+  --font-title: 'Courier New', Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: #fff;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid #1d5fd1;
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

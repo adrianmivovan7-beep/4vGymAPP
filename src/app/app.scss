@@ -1,0 +1,10 @@
+:host {
+  display: block;
+  padding: var(--header-height) 0 var(--nav-height);
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
