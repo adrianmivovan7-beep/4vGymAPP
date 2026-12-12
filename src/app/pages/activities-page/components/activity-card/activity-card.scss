@@ -1,0 +1,58 @@
+.activity-card {
+  display: flex;
+  width: 100%;
+  min-height: 86px;
+  align-items: center;
+  gap: 15px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: var(--gray-light);
+}
+
+.activity-mark {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: white;
+  color: var(--purple);
+}
+
+.activity-mark app-icon {
+  width: 23px;
+  height: 23px;
+}
+
+.activity-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.activity-details h5 {
+  margin: 0 0 5px;
+  font-size: 1rem;
+}
+
+.activity-details p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.card-actions {
+  display: flex;
+}
+
+@media (max-width: 600px) {
+  .activity-card {
+    gap: 9px;
+    padding: 12px;
+  }
+
+  .activity-mark {
+    width: 40px;
+    height: 40px;
+  }
+}

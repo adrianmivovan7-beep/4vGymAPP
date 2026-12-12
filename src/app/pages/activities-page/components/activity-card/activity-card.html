@@ -1,0 +1,20 @@
+<div class="activity-card">
+  <div class="activity-mark"><app-icon name="barbell" /></div>
+  <div class="activity-details">
+    <h5>{{ activity().activity_type.name }}</h5>
+    <p>{{ monitorNames() }}</p>
+  </div>
+  <div class="card-actions">
+    <app-icon-button
+      icon="pencil"
+      label="Editar actividad"
+      (activated)="edit.emit(activity())"
+    />
+    <app-icon-button
+      icon="trash"
+      label="Eliminar actividad"
+      [danger]="true"
+      (activated)="remove.emit(activity())"
+    />
+  </div>
+</div>

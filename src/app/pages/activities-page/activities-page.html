@@ -1,0 +1,45 @@
+<app-activity-day-navigation
+  [date]="date()"
+  [displayDate]="displayDate()"
+  (dateChange)="changeDate($event)"
+  (previous)="moveDay(-1)"
+  (next)="moveDay(1)"
+/>
+
+<section class="agenda" aria-label="Agenda diaria">
+  @if (loading()) {
+    <p class="info">Cargando actividades...</p>
+  } @else if (error()) {
+    <p class="info error" role="alert">{{ error() }}</p>
+  } @else {
+    @for (block of blocks; track block.start) {
+      <app-activity-time-block
+        [block]="block"
+        [activity]="activityAt(block.start)"
+        (add)="openForm(block, null)"
+        (edit)="openForm(block, $event)"
+        (remove)="removeActivity($event)"
+      />
+    }
+  }
+</section>
+
+@if (openActivity() !== undefined) {
+  @if (selectedBlock(); as block) {
+    <app-activity-form-dialog
+      [block]="block"
+      [activity]="openActivity() ?? null"
+      [types]="types()"
+      [monitors]="monitors()"
+      [typeId]="typeId()"
+      [monitorIds]="monitorIds()"
+      [requiredMonitors]="requiredMonitors()"
+      [saving]="saving()"
+      [formError]="formError()"
+      (typeSelected)="selectType($event)"
+      (monitorsSelected)="monitorIds.set($event)"
+      (save)="saveActivity()"
+      (close)="closeForm()"
+    />
+  }
+}

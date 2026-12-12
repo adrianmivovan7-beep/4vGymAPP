@@ -1,0 +1,24 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">PLANIFICACIÓN</p>
+    <h2>Actividades</h2>
+  </div>
+  <label class="date-picker">
+    <span>Fecha</span>
+    <input type="date" [value]="date()" (change)="changeDate($event)" />
+  </label>
+</section>
+
+<div class="day-nav">
+  <app-icon-button
+    icon="left"
+    label="Día anterior"
+    (activated)="previous.emit()"
+  />
+  <h3 aria-live="polite">{{ displayDate() }}</h3>
+  <app-icon-button
+    icon="right"
+    label="Día siguiente"
+    (activated)="next.emit()"
+  />
+</div>

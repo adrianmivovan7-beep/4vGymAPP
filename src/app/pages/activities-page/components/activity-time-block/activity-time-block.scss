@@ -1,0 +1,37 @@
+.time-block {
+  margin: 0 0 18px;
+}
+
+.time-block h4 {
+  margin: 0 0 7px;
+  font-size: 0.95rem;
+}
+
+.time-block h4 span {
+  color: var(--purple);
+}
+
+.free-slot {
+  display: flex;
+  width: 100%;
+  min-height: 86px;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 14px 18px;
+  border: 2px dashed var(--gray-mid);
+  border-radius: 12px;
+  background: #fafafa;
+  color: var(--muted);
+  font: inherit;
+}
+
+.free-slot app-icon {
+  width: 23px;
+  height: 23px;
+}
+
+.free-slot:hover {
+  border-color: var(--purple);
+  color: var(--purple);
+}

@@ -1,0 +1,71 @@
+:host {
+  display: block;
+}
+
+.page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: var(--purple);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.page-heading h2 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 2rem;
+}
+
+.date-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.date-picker input {
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid var(--gray-mid);
+  border-radius: 8px;
+  background: white;
+}
+
+.day-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 8px 0 24px;
+}
+
+.day-nav h3 {
+  min-width: 250px;
+  margin: 0;
+  text-align: center;
+  text-transform: capitalize;
+}
+
+@media (max-width: 600px) {
+  .page-heading {
+    align-items: flex-start;
+  }
+
+  .page-heading h2 {
+    font-size: 1.6rem;
+  }
+
+  .day-nav h3 {
+    min-width: 0;
+    font-size: 1rem;
+  }
+}

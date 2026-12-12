@@ -1,10 +1,50 @@
 :host {
   display: block;
+  min-height: 100vh;
   padding: var(--header-height) 0 var(--nav-height);
 }
 
 main {
-  max-width: 1200px;
+  width: min(1120px, 100%);
   margin: 0 auto;
-  padding: 20px;
+  padding: 28px 24px 36px;
+}
+
+nav {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 10;
+  display: flex;
+  height: var(--nav-height);
+  background: var(--gray-light);
+}
+
+nav a {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-top: 4px solid transparent;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+nav a.active {
+  border-top-color: var(--purple);
+  color: var(--purple);
+}
+
+nav app-icon {
+  width: 25px;
+  height: 25px;
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 20px 14px 28px;
+  }
 }

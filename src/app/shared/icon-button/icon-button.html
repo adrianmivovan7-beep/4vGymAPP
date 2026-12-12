@@ -1,0 +1,9 @@
+<button
+  class="icon-button"
+  type="button"
+  [class.danger]="danger()"
+  [attr.aria-label]="label()"
+  (click)="activated.emit()"
+>
+  <app-icon [name]="icon()" />
+</button>

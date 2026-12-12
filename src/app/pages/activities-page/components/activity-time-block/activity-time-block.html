@@ -1,0 +1,15 @@
+<article class="time-block">
+  <h4>{{ block().start }} <span>—</span> {{ block().end }}</h4>
+  @if (activity(); as currentActivity) {
+    <app-activity-card
+      [activity]="currentActivity"
+      (edit)="edit.emit($event)"
+      (remove)="remove.emit($event)"
+    />
+  } @else {
+    <button class="free-slot" type="button" (click)="add.emit()">
+      <app-icon name="plus" />
+      <span>Añadir actividad</span>
+    </button>
+  }
+</article>
