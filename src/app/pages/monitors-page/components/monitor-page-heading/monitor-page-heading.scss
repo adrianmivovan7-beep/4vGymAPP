@@ -1,0 +1,61 @@
+.page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: var(--purple);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.page-heading h2 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 2rem;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 15px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.button.primary {
+  background: var(--purple);
+  color: white;
+}
+
+.button.primary:hover {
+  background: var(--purple-dark);
+}
+
+.add-button app-icon {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 560px) {
+  .page-heading h2 {
+    font-size: 1.6rem;
+  }
+
+  .add-button {
+    min-width: 42px;
+    padding: 0 11px;
+  }
+
+  .add-button span {
+    display: none;
+  }
+}

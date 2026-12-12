@@ -1,0 +1,23 @@
+<article class="monitor-card">
+  <div class="card-actions">
+    <app-icon-button
+      icon="trash"
+      [label]="'Eliminar a ' + monitor().name"
+      [danger]="true"
+      (activated)="remove.emit(monitor())"
+    />
+    <app-icon-button
+      icon="pencil"
+      [label]="'Editar a ' + monitor().name"
+      (activated)="edit.emit(monitor())"
+    />
+  </div>
+  @if (monitor().photo) {
+    <img class="avatar" [src]="monitor().photo" [alt]="'Foto de ' + monitor().name" />
+  } @else {
+    <div class="avatar initials" aria-hidden="true">{{ monitor().name.slice(0, 1).toUpperCase() }}</div>
+  }
+  <h3>{{ monitor().name }}</h3>
+  <a [href]="'mailto:' + monitor().email">{{ monitor().email }}</a>
+  <a [href]="'tel:' + monitor().phone">{{ monitor().phone }}</a>
+</article>

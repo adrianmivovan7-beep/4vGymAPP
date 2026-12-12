@@ -1,0 +1,10 @@
+<label class="search">
+  <app-icon name="search" />
+  <input
+    type="search"
+    placeholder="Buscar monitor"
+    aria-label="Buscar monitor por nombre"
+    [value]="query()"
+    (input)="updateQuery($event)"
+  />
+</label>

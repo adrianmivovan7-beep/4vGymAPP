@@ -1,0 +1,36 @@
+<app-monitor-page-heading (add)="openForm(null)" />
+
+<app-monitor-search
+  [query]="search()"
+  (queryChange)="search.set($event)"
+/>
+
+@if (loading()) {
+  <p class="info">Cargando monitores...</p>
+} @else if (error()) {
+  <p class="info error" role="alert">{{ error() }}</p>
+} @else if (filteredMonitors().length === 0) {
+  <p class="info">No hay monitores con ese nombre.</p>
+} @else {
+  <section class="monitor-grid" aria-label="Listado de monitores">
+    @for (monitor of filteredMonitors(); track monitor.id) {
+      <app-monitor-card
+        [monitor]="monitor"
+        (edit)="openForm($event)"
+        (remove)="removeMonitor($event)"
+      />
+    }
+  </section>
+}
+
+@if (formOpen()) {
+  <app-monitor-form-dialog
+    [editing]="editing()"
+    [draft]="draft"
+    [saving]="saving()"
+    [formError]="formError()"
+    (draftChange)="draft = $event"
+    (save)="saveMonitor()"
+    (close)="closeForm()"
+  />
+}

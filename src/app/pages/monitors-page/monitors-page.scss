@@ -1,0 +1,15 @@
+.monitor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px;
+}
+
+.info {
+  margin-top: 40px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.error {
+  color: var(--purple-dark);
+}

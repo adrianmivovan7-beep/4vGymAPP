@@ -1,63 +1,60 @@
 # 4vGymAPP
 
-## Aplicación 4V GYM
+Aplicación web de gestión para 4V GYM, desarrollada con Angular. Incluye una agenda para consultar y administrar actividades y una sección para buscar, crear, editar y eliminar monitores. La interfaz utiliza una paleta morada y se conecta a una MockAPI local.
 
-La app reproduce las secciones de actividades y monitores de 4vGymAPI con dos páginas y una MockAPI local. Ejecuta `npm start` desde esta carpeta para iniciar Angular y la MockAPI juntos. La app estará en `http://localhost:4200` y la API en `http://localhost:3000`. Endpoints disponibles: `/api/activities`, `/api/activity-types` y `/api/monitors`. La MockAPI persiste cambios en `mock-api/mock-data/`.
+## Diseño atómico
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.7.
+La interfaz se compone por niveles, desde elementos reutilizables hasta páginas:
 
-## Development server
+- **Átomos:** `shared/icon` contiene el icono SVG reutilizable.
+- **Moléculas:** `shared/icon-button` combina un botón con un icono. En Actividades, `activity-card` y `activity-day-navigation` agrupan controles relacionados; en Monitores, `monitor-search`, `monitor-page-heading` y `monitor-card` cumplen ese papel.
+- **Organismos:** `shared/header` forma la cabecera común. `activity-time-block`, `activity-form-dialog` y `monitor-form-dialog` agrupan elementos y flujos completos de sus páginas.
+- **Páginas:** `activities-page` y `monitors-page` componen estos elementos y coordinan la interacción con los servicios.
 
-To start the Angular development server and MockAPI together, run:
+Los componentes Angular usan entradas y salidas para comunicarse. Las páginas gestionan los datos y las operaciones de la MockAPI; los componentes reutilizables se ocupan de presentar partes concretas de la interfaz.
+
+## Requisitos
+
+- Node.js y npm.
+- Dependencias instaladas desde la carpeta `4vGymAPP`:
+
+```bash
+npm install
+```
+
+## Iniciar la aplicación
+
+La MockAPI y Angular se inician por separado, cada uno en su propia terminal desde la carpeta `4vGymAPP`.
+
+**Terminal 1 — MockAPI:**
+
+```bash
+npm run mock-api
+```
+
+La API estará disponible en `http://localhost:3000`.
+
+**Terminal 2 — Angular:**
 
 ```bash
 npm start
 ```
 
-Open `http://localhost:4200/` after both services report that they are running. Angular automatically reloads whenever you modify the source files.
+Abre `http://localhost:4200`. Mantén las dos terminales abiertas mientras utilizas la aplicación; si la MockAPI no está ejecutándose, las solicitudes de actividades y monitores fallarán.
 
-## Code scaffolding
+## MockAPI
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+La API está implementada con Express y utiliza los datos de `mock-api/mock-data/`. Los cambios realizados desde la aplicación se guardan en esos archivos.
 
-```bash
-ng generate component component-name
-```
+| Recurso | Endpoints |
+| --- | --- |
+| Monitores | `GET`, `POST /api/monitors`; `PUT`, `DELETE /api/monitors/:id` |
+| Tipos de actividad | `GET /api/activity-types` |
+| Actividades | `GET`, `POST /api/activities`; `PUT`, `DELETE /api/activities/:id` |
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Comprobaciones
 
 ```bash
-ng build
+npm test
+npm run build
 ```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
