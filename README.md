@@ -1,5 +1,21 @@
 # 4vGymAPP
 
+## Aplicación 4V GYM
+
+La app reproduce las secciones de actividades y monitores de 4vGymAPI con dos páginas y una MockAPI local.
+
+Abre dos terminales desde esta carpeta:
+
+```bash
+npm run mock-api
+```
+
+```bash
+npm start
+```
+
+La app estará en `http://localhost:4200` y la MockAPI en `http://localhost:3000`. Endpoints disponibles: `/api/activities`, `/api/activity-types` y `/api/monitors`. La MockAPI persiste cambios en `mock-api/mock-data/`.
+
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.7.
 
 ## Development server

@@ -1,18 +1,18 @@
 const express = require('express');
 const cors = require('cors');
 const app = express();
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 
 app.use(cors());
 app.use(express.json());
-
-app.use('/pizza', require('./routes/pizzas'));
-app.use('/order', require('./routes/orders'));
+app.use('/api', require('./routes/monitors'));
+app.use('/api', require('./routes/activity-types'));
+app.use('/api', require('./routes/activities'));
 
 app.get('/', (req, res) => {
-  res.send('Mock API corriendo dentro del proyecto Angular 🚀');
+  res.json({ name: '4vGym MockAPI', status: 'ok', endpoints: ['/api/activities', '/api/activity-types', '/api/monitors'] });
 });
 
 app.listen(PORT, () => {
-  console.log(`Mock API levantada en http://localhost:${PORT}`);
+  console.log(`4vGym MockAPI disponible en http://localhost:${PORT}`);
 });

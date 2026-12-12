@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "name": "Ane Etxeberria",
+    "email": "ane.etxeberria@4vgym.es",
+    "phone": "600 123 456",
+    "photo": null
+  },
+  {
+    "id": 2,
+    "name": "Iker Martínez",
+    "email": "iker.martinez@4vgym.es",
+    "phone": "600 234 567",
+    "photo": null
+  },
+  {
+    "id": 3,
+    "name": "Nerea López",
+    "email": "nerea.lopez@4vgym.es",
+    "phone": "600 345 678",
+    "photo": null
+  },
+  {
+    "id": 4,
+    "name": "Unai García",
+    "email": "unai.garcia@4vgym.es",
+    "phone": "600 456 789",
+    "photo": null
+  }
+]

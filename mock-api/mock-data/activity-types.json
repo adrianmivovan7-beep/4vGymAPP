@@ -1,0 +1,7 @@
+[
+  { "id": 1, "name": "Spinning", "number-monitors": 1 },
+  { "id": 2, "name": "Yoga", "number-monitors": 1 },
+  { "id": 3, "name": "Entrenamiento funcional", "number-monitors": 2 },
+  { "id": 4, "name": "Pilates", "number-monitors": 1 },
+  { "id": 5, "name": "Body Pump", "number-monitors": 2 }
+]
